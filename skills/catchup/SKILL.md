@@ -5,8 +5,9 @@ description: |
 
   Trigger when the user says "catch up", "catch me up", "where were we", "what's the status", "what's going on", or returns to a task/repo after a gap and wants an overview.
 
+  Different from clear-view: clear-view narrates where an in-progress investigation stands and ends on a decision. catchup reports what changed since you were last here, grounded in git.
+
   Output: since last time / current state / next step. Max 12 lines. Grounded in actual git status/log/diff, not guesses.
-disable-model-invocation: true
 ---
 
 # Catch Up

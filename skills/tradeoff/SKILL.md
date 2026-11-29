@@ -6,7 +6,6 @@ description: |
   Trigger when the user asks "X vs Y", "should I use X or Y", "which is better here", "what's the tradeoff between X and Y".
 
   Output: gain/cost for each option + pick. Max 10 lines.
-disable-model-invocation: true
 ---
 
 # Tradeoff

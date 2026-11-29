@@ -5,10 +5,11 @@ description: |
 
   Trigger when the user says "clear view", "so where are we", "what's the situation", "I don't follow the current state", "what do I need to decide", or after a long investigation that needs to converge on one decision point.
 
+  Different from catchup: catchup is for returning after a gap — what changed in the repo while you were away, read off git. clear-view is for mid-investigation — you were here the whole time, you've just lost the thread of what we found.
+
   Different from tldr: tldr explains a thing in 5 clipped lines. clear-view tells the story of the situation in plain prose, with the context the user is missing, and ends on a decision.
 
   Output: one narrative paragraph + one bold decision line. No bullets, no headers. Max 8 lines.
-disable-model-invocation: true
 ---
 
 # Clear View

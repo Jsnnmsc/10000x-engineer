@@ -3,12 +3,13 @@ name: first-principle
 description: |
   Find the actual problem — take a question, a symptom, or a current approach down to what's provably true (numbers, limits, measurements you can check), separate that from inherited practice, and name what's really wrong plus what any fix has to satisfy.
 
-  Trigger when the user says "first principle", "第一性原理", "本質是什麼", "實際問題是什麼", "問題點在哪", "從根本分析", "這問題的根源", "我們是不是搞錯問題了", "這個設計合理嗎", "why are we doing it this way", or brings a problem that keeps being solved the way it has always been solved.
+  Trigger when the user says "first principle", "第一性原理", "本質是什麼", "實際問題是什麼", "問題點在哪", "從根本分析", "這問題的根源", "我們是不是搞錯問題了", "這個設計合理嗎", "why are we doing it this way", "為什麼要這樣做", "這樣做的理由是什麼", or explicitly asks whether the problem itself is the right one.
+
+  Do not fire on an ordinary bug report, error message, or debugging request — those want the cause of a failure, not an audit of the premise.
 
   Different from tradeoff and decision: those work inside the problem as stated, with the options already on the table. This one starts from what's true and hands back the actual problem plus the conditions any option has to meet.
 
   Output: what's wanted, the ground truths with their numbers, which parts of the current approach are convention, the actual problem, and what any solution must satisfy. Max 12 lines.
-disable-model-invocation: true
 ---
 
 # First Principle

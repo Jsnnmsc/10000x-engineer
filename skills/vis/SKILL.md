@@ -8,7 +8,6 @@ description: |
   Different from tldr and clear-view: those answer in words. vis answers with a drawing and stops.
 
   Output: optional bold title + one fenced code block, ≤80 columns, ≤20 rows, Unicode box drawing. Text in the session only — no mermaid, no HTML, no images, no files, no artifacts unless you ask for one.
-disable-model-invocation: true
 ---
 
 # VIS

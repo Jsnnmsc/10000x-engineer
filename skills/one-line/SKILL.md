@@ -3,7 +3,7 @@ name: one-line
 description: |
   Explain it in exactly one sentence — nothing else.
 
-  Trigger when the user says "one line", "one sentence", "in a sentence", "一句話", "explain in one line", or asks what something is and clearly wants no more than that.
+  Trigger when the user says "one line", "one sentence", "in a sentence", "一句話", "explain in one line", "straight up", "just tell me straight", "直接說", "不要繞", or asks what something is and clearly wants no more than that.
 
   Different from tldr: tldr gets 5 lines and can add key facts or a verdict. one-line gets one sentence and stops.
 
@@ -24,7 +24,8 @@ Goal: user reads one sentence and has the right mental model.
 - No section headers and no closing verdict line — the sentence *is* the verdict.
 - Say what it *does* or *is for*, not what category it belongs to. "A tamper-proof token that proves who you are" beats "an open standard for representing claims".
 - No analogies unless the analogy *is* the shortest true explanation.
-- No hedging ("generally", "basically", "essentially", "kind of"). Commit.
+- No hedging ("generally", "basically", "essentially", "kind of", "it depends"). Commit. If the honest answer is no, the first word is "No".
+- No preamble inside the sentence — don't restate the question before answering it.
 - No emoji.
 
 ## Output format

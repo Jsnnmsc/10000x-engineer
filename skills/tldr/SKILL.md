@@ -3,7 +3,7 @@ name: tldr
 description: |
   Quick plain-language brief — skip the explanation, get the point.
 
-  Use when the user says "tldr", "quick version", "what is X", "should I use X", "just tell me", "give me the short version", or is clearly in a hurry.
+  Use when the user says "tldr", "quick version", "what is X", "should I use X", "just tell me", "give me the short version", "brief me", "簡介", "簡短介紹", "簡短說明一下", or is clearly in a hurry.
 
   Different from one-line: one-line gives one sentence and stops. tldr adds the two facts that matter and a bottom line.
 
@@ -41,9 +41,12 @@ Goal: user reads this in 10 seconds and knows what to do.
 - **Definition** ("what is X", "explain X briefly") → the two key facts a user needs to not misuse it
 - **Decision** ("should I use X", "X vs Y", "is X worth it") → `Use it when: [≤8 words]` / `Skip it when: [≤8 words]`
 - **State of something** ("is X done", "does X do Y") → the two observations that settle it
+- **A problem, briefly introduced** ("brief me on X", "簡短介紹這個問題", handed a problem with no question attached) → the two things that make it hard, not the two steps to fix it
 
 The bottom line is never optional. For a definition it's the one practical takeaway, not a
-restatement of the sentence above.
+restatement of the sentence above. For a problem being introduced it's the detail that stops
+a wrong mental model — `**Bottom line:** it degrades linearly with row count, so local dev
+never surfaces it` — advice is welcome but not required when nobody asked what to do yet.
 
 ## Examples
 
@@ -65,6 +68,16 @@ A signed token the client carries so the server can verify who they are without 
 - 讀取延遲從幾十 ms 降到 1ms 以下
 - 資料會過期、也可能掉，不能當唯一來源
 - **Bottom line:** 當 cache 用，永遠假設它是空的也要能跑
+```
+
+`/tldr brief me on our flaky CI`
+```
+**Flaky CI runs**
+The same commit passes or fails depending on the run, so a red build no longer tells anyone anything.
+
+- Concentrated in the integration suite, where tests share one database
+- People now re-run until green, which also hides real failures
+- **Bottom line:** it's shared state between tests, not randomness in them — they pass reliably run one at a time
 ```
 
 ## Anti-examples

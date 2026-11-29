@@ -3,7 +3,7 @@ name: decision
 description: |
   Surface the actual decision points in a task, plan, or problem — the specific choices that need to be made, the options for each, and a default recommendation.
 
-  Trigger when the user wants decision points before diving in, or says "decision points", "what do I need to decide", "give me the decision points".
+  Trigger when the user wants decision points before diving in, or says "decision points", "give me the decision points", "what are the open decisions".
 
   Output: numbered decision points, each with options and a default + bottom line. Max 10 lines.
 disable-model-invocation: true

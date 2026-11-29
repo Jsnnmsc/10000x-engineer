@@ -56,8 +56,8 @@ Nothing to configure per repo — these skills read your code and answer.
 
 | Skill | Invoke | Use when |
 |---|---|---|
-| **one-line** | `/10000x-engineer:one-line JWT` | You want one sentence and nothing else |
-| **tldr** | `/10000x-engineer:tldr JWT` | You need the point in 10 seconds |
+| **one-line** | `/10000x-engineer:one-line JWT` | You want one sentence, straight, and nothing else |
+| **tldr** | `/10000x-engineer:tldr JWT` | You need the point in 10 seconds — or a short brief on a problem |
 | **scope** | `/10000x-engineer:scope` + paste requirement | You need to know how big a change is before starting |
 | **3w** | `/10000x-engineer:3w` + describe the tweak | You want where/what/why for a possible adjustment |
 | **impact** | `/10000x-engineer:impact` + describe the change | You want to know what breaks or gets touched downstream |
@@ -67,6 +67,8 @@ Nothing to configure per repo — these skills read your code and answer.
 | **clear-view** | `/10000x-engineer:clear-view` | You've lost the thread mid-investigation and need the situation plus the decision |
 | **vis** | `/10000x-engineer:vis` + the subject | You want to see it instead of read it — flow, tree, layers, timeline, table, bars, state machine |
 | **first-principle** | `/10000x-engineer:first-principle` + the problem | You want the actual problem found — what's provably true, what's just inherited practice, and what any fix has to satisfy |
+
+Five of these fire on their own when you phrase a request their way — **vis** ("draw it", "畫出來"), **catchup** ("catch me up", "where were we"), **clear-view** ("so where are we"), **tradeoff** ("X vs Y"), and **first-principle** ("本質是什麼", "why are we doing it this way"). The slash form still works for all of them. The other six stay slash-only on purpose — `tldr`, `one-line` and `scope` most of all, since they match phrases you use in ordinary conversation and you don't want a clipped format arriving uninvited.
 
 ## Examples
 
