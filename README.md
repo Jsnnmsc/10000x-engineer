@@ -25,7 +25,7 @@ Run these commands inside Claude Code:
 /reload-plugins
 ```
 
-Skills are `/10000x-engineer:<skill>`, for example `/10000x-engineer:scope`. Subagents are `@10000x-engineer:<agent>`, for example `@10000x-engineer:scout`.
+Skills are `/10000x-engineer:<skill>`, for example `/10000x-engineer:inside-out`. Subagents are `@10000x-engineer:<agent>`, for example `@10000x-engineer:scout`.
 
 **Codex**
 
@@ -34,7 +34,7 @@ codex plugin marketplace add Jsnnmsc/10000x-engineer
 codex plugin add 10000x-engineer@10000x-engineer
 ```
 
-Codex reads the same `.claude-plugin/marketplace.json` as a legacy-compatible marketplace and loads `skills/` from the plugin root, so no Codex-specific manifest exists. Codex lists these namespaced by plugin — `10000x-engineer:scope`, `10000x-engineer:tldr`, and so on; run `/skills` or type `$` to pick one. After the repo updates, run `codex plugin marketplace upgrade` to refresh the snapshot.
+Codex reads the same `.claude-plugin/marketplace.json` as a legacy-compatible marketplace and loads `skills/` from the plugin root, so no Codex-specific manifest exists. Codex lists these namespaced by plugin — `10000x-engineer:inside-out`, `10000x-engineer:tldr`, and so on; run `/skills` or type `$` to pick one. After the repo updates, run `codex plugin marketplace upgrade` to refresh the snapshot.
 
 **Any Agent Skills tool, or a global install**
 
@@ -44,7 +44,7 @@ npx skills@latest add Jsnnmsc/10000x-engineer
 
 The installer detects which agents you have, lets you pick the skills you want, and writes them where each tool looks. Add `-g` to install into your user directory rather than the current project, or `--copy` to get real files instead of symlinks. `npx skills update` pulls my latest changes.
 
-Codex, opencode, and Pi all read `~/.agents/skills/`. Skills installed this way are not namespaced, so Codex sees `$scope` rather than `$10000x-engineer:scope`. Claude Code does not read `~/.agents/skills/` — use the plugin install above instead.
+Codex, opencode, and Pi all read `~/.agents/skills/`. Skills installed this way are not namespaced, so Codex sees `$inside-out` rather than `$10000x-engineer:inside-out`. Claude Code does not read `~/.agents/skills/` — use the plugin install above instead.
 
 ### 2. You're ready to go.
 
@@ -58,7 +58,7 @@ Nothing to configure per repo — these skills read your code and answer.
 |---|---|---|
 | **one-line** | `/10000x-engineer:one-line JWT` | You want one sentence, straight, and nothing else |
 | **tldr** | `/10000x-engineer:tldr JWT` | You need the point in 10 seconds — or a short brief on a problem |
-| **scope** | `/10000x-engineer:scope` + paste requirement | You need to know how big a change is before starting |
+| **inside-out** | `/10000x-engineer:inside-out` + paste requirement (`scope` / `map` to stop early) | You need to scope a change and work it in order — core first, edge next, outside last |
 | **3w** | `/10000x-engineer:3w` + describe the tweak | You want where/what/why for a possible adjustment |
 | **impact** | `/10000x-engineer:impact` + describe the change | You want to know what breaks or gets touched downstream |
 | **tradeoff** | `/10000x-engineer:tradeoff X vs Y` | You're picking between two options and want the real cost of each |
@@ -68,7 +68,7 @@ Nothing to configure per repo — these skills read your code and answer.
 | **vis** | `/10000x-engineer:vis` + the subject | You want to see it instead of read it — flow, tree, layers, timeline, table, bars, state machine |
 | **first-principle** | `/10000x-engineer:first-principle` + the problem | You want the actual problem found — what's provably true, what's just inherited practice, and what any fix has to satisfy |
 
-Five of these fire on their own when you phrase a request their way — **vis** ("draw it", "畫出來"), **catchup** ("catch me up", "where were we"), **clear-view** ("so where are we"), **tradeoff** ("X vs Y"), and **first-principle** ("本質是什麼", "why are we doing it this way"). The slash form still works for all of them. The other six stay slash-only on purpose — `tldr`, `one-line` and `scope` most of all, since they match phrases you use in ordinary conversation and you don't want a clipped format arriving uninvited.
+Five of these fire on their own when you phrase a request their way — **vis** ("draw it", "畫出來"), **catchup** ("catch me up", "where were we"), **clear-view** ("so where are we"), **tradeoff** ("X vs Y"), and **first-principle** ("本質是什麼", "why are we doing it this way"). The slash form still works for all of them. The other six stay slash-only on purpose — `tldr`, `one-line` and `inside-out` most of all, since they match phrases you use in ordinary conversation and you don't want a clipped format arriving uninvited.
 
 ## Examples
 
@@ -91,21 +91,32 @@ A signed token the client carries so the server can verify who they are without 
 - **Bottom line:** use it, keep expiry at 15min
 ```
 
-**`scope`** — clear boundaries before work starts:
+**`inside-out`** — ordered scope, then worked from the core outward:
 ```
-**In scope**
-- User can reset password via email link
-- Link expires after 1 hour
+/10000x-engineer:inside-out map 使用者可以用 email 連結重設密碼
 
-**Out of scope**
-- SMS reset, OAuth re-auth
-- Admin-triggered resets
+**In scope** — in order
+1. 核心：request reset → 寄出簽章連結，使用者能設新密碼
+2. 連結 1 小時過期、單次使用
+3. 新密碼生效後舊 session 全部撤銷
+
+**Edge of scope**
+- 舊密碼當新密碼要不要擋
+
+**Out of scope** — not doing; walk it last only as an impact check
+- SMS reset、admin 觸發重設、密碼強度政策
 
 **Unknowns**
-- Does the link invalidate after first use?
-- Which email service?
+- 用現有 SES 還是新寄信服務
 
-**Complexity:** S — standard auth flow, no novel logic, one new table column
+**Complexity:** S — 標準 auth flow，一個新欄位
+```
+
+Drop the mode word and it waits for you to confirm the map, then walks it one layer at a time — at most one sentence plus the 3-line cursor:
+```
+Now:    [L1.1] — gate: 使用者收到信、能成功設新密碼
+Move:   request reset → 寄簽章連結
+Parked: [L2] 舊密碼重複 · [L3] SMS / admin / 密碼政策
 ```
 
 **`3w`** — where/what/why for a possible adjustment:
