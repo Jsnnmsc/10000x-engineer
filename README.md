@@ -77,8 +77,9 @@ Nothing to configure per repo — these skills read your code and answer.
 | **clear-view** | `/10000x-engineer:clear-view` | You've lost the thread mid-investigation and need the situation plus the decision |
 | **vis** | `/10000x-engineer:vis` + the subject | You want to see it instead of read it — flow, tree, layers, timeline, table, bars, state machine |
 | **first-principle** | `/10000x-engineer:first-principle` + the problem | You want the actual problem found — what's provably true, what's just inherited practice, and what any fix has to satisfy |
+| **level** | `/10000x-engineer:level` + a concept or the cases (`higher` / `lower` picks the direction) | You think in concepts and need the concrete conditions — or you have the cases and want the one concept behind them |
 
-Five of these fire on their own when you phrase a request their way — **vis** ("draw it", "畫出來"), **catchup** ("catch me up", "where were we"), **clear-view** ("so where are we"), **tradeoff** ("X vs Y"), and **first-principle** ("本質是什麼", "why are we doing it this way"). The slash form still works for all of them. The other six stay slash-only on purpose — `tldr`, `one-line` and `inside-out` most of all, since they match phrases you use in ordinary conversation and you don't want a clipped format arriving uninvited.
+Five of these fire on their own when you phrase a request their way — **vis** ("draw it", "畫出來"), **catchup** ("catch me up", "where were we"), **clear-view** ("so where are we"), **tradeoff** ("X vs Y"), and **first-principle** ("本質是什麼", "why are we doing it this way"). The slash form still works for all of them. The other seven stay slash-only on purpose — `tldr`, `one-line`, `inside-out` and `level` most of all, since they match phrases you use in ordinary conversation and you don't want a clipped format arriving uninvited.
 
 ## Examples
 

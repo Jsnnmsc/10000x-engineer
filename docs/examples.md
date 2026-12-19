@@ -174,3 +174,29 @@ add runners and parallelize?
 
 **Any solution must:** ① push → breakage signal ≤5 minutes; ② run only the affected tests (the 3800 shared-fixture tests can't parallelize fast enough); ③ green before merge stays the final gate, it just doesn't have to be paid on every push.
 ```
+
+**`level`** — a concept lowered onto real cases, each with a landing point and a verdict:
+```
+/10000x-engineer:level lower 所有折價券只折抵未稅商品金額，運費不算在內
+
+**套用：** 折價券只折抵未稅商品金額 → pricing/discount.js
+
+| 真實 case | 概念展開的條件 | 落在哪 | 對不對得上 |
+|---|---|---|---|
+| 固定金額券 | `discount = min(coupon.amount, items.taxable)` | `discount.js:41` | ⚠ 現在從含運費的 total 扣 |
+| 百分比券 | `discount = items.taxable * coupon.rate` | `discount.js:52` | ⚠ 基底現在是 total |
+| 折抵上限 | `min(cap, items.taxable)` | `discount.js:58` | ✅ 上限本身不用動 |
+| 免運券 | — | `shipping.js:19` | ❌ 免運券折的是運費，概念沒說它算不算折價券 |
+
+**轉換結果：** 不成立 — 3/4 有落點，缺一條：免運券是否受這個概念管。
+```
+
+And the other direction — 12 conditions converged back into one concept:
+```
+/10000x-engineer:level higher + 貼上 shipping/fee.js 的 12 條 if-else
+
+**概念：** 運費 = 底價 + 超重費，只有大單和會員能免底價
+**不變量：** 底價必收，超重按重量加，只有大單或會員能把底價歸零
+**邊界：** 海外一律 200、不看重量 — 海外那條 if 是另一套規則，不是這個模型的特例
+**來源：** shipping/fee.js:12-31 · 12 條條件收斂成 2 條
+```

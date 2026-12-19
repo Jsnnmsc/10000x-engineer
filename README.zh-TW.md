@@ -77,8 +77,9 @@ Codex、opencode 和 Pi 都會讀 `~/.agents/skills/`。這樣裝的 skill 不�
 | **clear-view** | `/10000x-engineer:clear-view` | 你調查到一半失去脈絡，需要現況加一個決策 |
 | **vis** | `/10000x-engineer:vis` + 主題 | 你想看圖而不是讀字——流程、樹、層級、時間軸、表格、長條圖、狀態機 |
 | **first-principle** | `/10000x-engineer:first-principle` + 問題 | 你想找出真正的問題——哪些可證實、哪些只是沿用慣例、任何解法必須滿足什麼 |
+| **level** | `/10000x-engineer:level` + 概念或一堆 case（用 `higher` / `lower` 指定方向） | 你用概念在想，需要它變成具體條件——或你手上是一堆 case，想要背後那一個概念 |
 
-其中五個會在你用特定說法時自己觸發——**vis**（"draw it"、"畫出來"）、**catchup**（"catch me up"、"where were we"）、**clear-view**（"so where are we"）、**tradeoff**（"X vs Y"）、**first-principle**（"本質是什麼"、"why are we doing it this way"）。它們的 slash 形式一樣都能用。另外六個刻意只保留 slash 形式——尤其是 `tldr`、`one-line` 和 `inside-out`，因為這些說法會出現在日常對話裡，你不會想要一個被精簡成條列式的格式不請自來。
+其中五個會在你用特定說法時自己觸發——**vis**（"draw it"、"畫出來"）、**catchup**（"catch me up"、"where were we"）、**clear-view**（"so where are we"）、**tradeoff**（"X vs Y"）、**first-principle**（"本質是什麼"、"why are we doing it this way"）。它們的 slash 形式一樣都能用。另外七個刻意只保留 slash 形式——尤其是 `tldr`、`one-line`、`inside-out` 和 `level`，因為這些說法會出現在日常對話裡，你不會想要一個被精簡成條列式的格式不請自來。
 
 ## 範例
 
