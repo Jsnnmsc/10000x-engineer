@@ -1,5 +1,7 @@
 # 10000x Engineer
 
+**English** · [繁體中文](README.zh-TW.md)
+
 [![version](https://img.shields.io/badge/dynamic/json?style=flat-square&label=version&query=%24.version&url=https%3A%2F%2Fraw.githubusercontent.com%2FJsnnmsc%2F10000x-engineer%2Fmain%2F.claude-plugin%2Fplugin.json)](./.claude-plugin/plugin.json)
 
 <picture>
@@ -8,6 +10,14 @@
 </picture>
 
 A collection of portable [Agent Skills](https://agentskills.io) for sizing up a software change before making it — focused, no-fluff, and in your language. It includes a [Claude Code](https://claude.ai/code) plugin adapter and works with Codex or other tools that discover skills from `.agents/skills/`.
+
+## Table of Contents
+
+- [Installation](#installation)
+- [Skills](#skills)
+- [Examples](#examples)
+- [Agents](#agents)
+- [License](#license)
 
 ## Installation
 
@@ -72,156 +82,34 @@ Five of these fire on their own when you phrase a request their way — **vis** 
 
 ## Examples
 
-**`one-line`** — one sentence, then it stops:
-```
-/10000x-engineer:one-line JWT
-
-**A signed token the client carries so the server can verify who they are without storing a session.**
-```
-
-**`tldr`** — the point plus the two facts that matter:
-```
-/10000x-engineer:tldr JWT
-
-**JWT**
-A signed token the client carries so the server can verify who they are without storing a session.
-
-- Use it when: stateless auth across services
-- Skip it when: you need instant server-side revocation
-- **Bottom line:** use it, keep expiry at 15min
-```
+A couple of representative outputs — the full set for every skill is in [`docs/examples.md`](./docs/examples.md).
 
 **`inside-out`** — ordered scope, then worked from the core outward:
 ```
-/10000x-engineer:inside-out map 使用者可以用 email 連結重設密碼
+/10000x-engineer:inside-out map users can reset their password via an email link
 
 **In scope** — in order
-1. 核心：request reset → 寄出簽章連結，使用者能設新密碼
-2. 連結 1 小時過期、單次使用
-3. 新密碼生效後舊 session 全部撤銷
+1. core: request reset → send a signed link, user can set a new password
+2. link expires after 1 hour, single use
+3. new password takes effect, all existing sessions revoked
 
 **Edge of scope**
-- 舊密碼當新密碼要不要擋
+- whether the old password is allowed as the new one
 
 **Out of scope** — not doing; walk it last only as an impact check
-- SMS reset、admin 觸發重設、密碼強度政策
+- SMS reset, admin-triggered resets, password strength policy
 
 **Unknowns**
-- 用現有 SES 還是新寄信服務
+- existing SES setup or a new email service
 
-**Complexity:** S — 標準 auth flow，一個新欄位
+**Complexity:** S — standard auth flow, one new column
 ```
 
 Drop the mode word and it waits for you to confirm the map, then walks it one layer at a time — at most one sentence plus the 3-line cursor:
 ```
-Now:    [L1.1] — gate: 使用者收到信、能成功設新密碼
-Move:   request reset → 寄簽章連結
-Parked: [L2] 舊密碼重複 · [L3] SMS / admin / 密碼政策
-```
-
-**`3w`** — where/what/why for a possible adjustment:
-```
-**Where**
-`auth/session.ts`, token refresh middleware
-
-**What**
-Shorten access token expiry from 24h to 15min, add silent refresh
-
-**Why**
-Stolen tokens currently stay valid for a full day — shrinking the window limits exposure
-
-**Bottom line:** do it, but ship silent refresh in the same deploy or every user gets logged out hourly
-```
-
-**`impact`** — what a change actually touches:
-```
-**Directly affected**
-- `users` table — column type change (int → bigint)
-
-**Downstream affected**
-- Any service joining on `users.id` — must handle wider type
-- Analytics pipeline reading raw `users` table dumps
-
-**Who notices**
-- On-call, during migration window — brief write lock
-- Data team — schema change breaks existing dashboards until updated
-
-**Bottom line:** tell the data team before you start, not after — their nightly load is the one thing that breaks silently
-```
-
-**`tradeoff`** — A vs B, no hedging:
-```
-**Postgres**
-Gain: joins, transactions, and one query language for everything
-Cost: scaling past one big box means sharding work you own forever
-
-**DynamoDB**
-Gain: horizontal scale with near-zero ops
-Cost: every access pattern must be designed up front into the keys
-
-**Pick:** Postgres — your data is relational and you're nowhere near the scale that justifies DynamoDB's design tax
-```
-
-**`decision`** — the open choices before you start:
-```
-**1. Where does the retry logic live?**
-client vs middleware vs queue consumer → default: middleware, the one place all callers pass through
-
-**2. How many retries, and spaced how?**
-fixed count vs exponential backoff → default: exponential backoff capped at 3, failures are likely transient
-
-**Bottom line:** decide #1 first — it determines whether #2 is even yours to make
-```
-
-**`catchup`** — resume a task without digging through git yourself:
-```
-**Since last time**
-- `47d4b6c` Rework skill set: remove error/risk/why, add 3w, decision, impact, tradeoff
-- Uncommitted: `skills/catchup/SKILL.md` (new, untracked)
-
-**Current state**
-Mid-change — new skill written, not yet committed or added to README
-
-**Next step:** review the new SKILL.md, then commit
-```
-
-**`clear-view`** — the situation told plainly, then the decision:
-```
-The eval numbers we've been trusting were measuring the wrong thing. Those accuracy
-reports look like 4972 cases, but only 34 of them ever reached the real classifier —
-everything else short-circuited on a cache hit. So the "accuracy drop" isn't the model
-getting worse, it's the cache hit rate going up and squeezing the scored sample down to
-almost nothing. The regression we chased for two days doesn't exist, and the model itself
-was never touched. What the real accuracy is with the cache off, we don't know yet.
-
-**Rerun with the cache disabled before touching the model — full 4972, or a 500-case
-sample first?**
-```
-
-**`vis`** — structure drawn in the terminal, nothing else:
-```
-/10000x-engineer:vis request 進到 API 之後發生什麼
-
-**Request 進到 API 之後**
-
-┌──────────┐
-│  client  │
-└────┬─────┘
-     │ HTTPS
-     ▼
-┌──────────┐
-│   edge   │
-└────┬─────┘
-     │
-     ▼
-┌──────────┐    ┌──────────┐
-│   auth   │───▶│ session  │
-└────┬─────┘    │ (redis)  │
-     │ token ok └──────────┘
-     ▼
-┌──────────┐    ┌──────────┐
-│ handler  │───▶│ postgres │
-└──────────┘    └──────────┘
+Now:    [L1.1] — gate: user receives the email and can set a new password
+Move:   request reset → send the signed link
+Parked: [L2] old password as new · [L3] SMS / admin / password policy
 ```
 
 **`first-principle`** — the actual problem, derived instead of argued with:
