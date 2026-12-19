@@ -9,7 +9,7 @@ description: |
 
   Different from tldr and clear-view (compress within one level) and first-principle (questions the premise): this only changes level, and recommends nothing.
 
-  Output: higher — 概念 / 不變量 / 邊界 / 來源, max 10 lines. lower — a case table with one verdict per row, plus a one-line conversion verdict.
+  Output: higher — Concept / Invariant / Boundary / Source, max 10 lines. lower — a case table with one verdict per row, plus a one-line conversion verdict.
 disable-model-invocation: true
 ---
 
@@ -50,17 +50,17 @@ has to land on them.
   summary, not a concept.
 - **Honest failure**: if the cases share no concept — genuinely N unrelated rules — say so and give the
   smallest set that survives. A manufactured concept is the failure this move exists to avoid.
-- 不變量 = what holds in every case. 邊界 = what the concept doesn't cover, and the case that forced it.
-  Exceptions stay on the boundary line; never folded in.
-- 來源 = where the original detail lives, and how many conditions/cases were merged into it.
+- Invariant = what holds in every case. Boundary = what the concept doesn't cover, and the case that
+  forced it. Exceptions stay on the boundary line; never folded in.
+- Source = where the original detail lives, and how many conditions/cases were merged into it.
 - At most one case appears (the boundary's). No case list, no table.
 - Max 10 lines.
 
 ```
-**概念：** [one name] — [what it is, one line]
-**不變量：** [what holds in every case]
-**邊界：** [what it doesn't cover] — [the case that forced it]
-**來源：** [where the detail lives] · [N conditions → M rules]
+**Concept:** [one name] — [what it is, one line]
+**Invariant:** [what holds in every case]
+**Boundary:** [what it doesn't cover] — [the case that forced it]
+**Source:** [where the detail lives] · [N conditions → 1 concept]
 ```
 
 Example:
@@ -71,7 +71,7 @@ Example:
 **概念：** 運費 = 底價 + 超重費，只有大單和會員能免底價
 **不變量：** 底價必收，超重按重量加，只有大單或會員能把底價歸零
 **邊界：** 海外一律 200、不看重量 — 海外那條 if 是另一套規則，不是這個模型的特例
-**來源：** shipping/fee.js:12-31 · 12 條條件收斂成 2 條
+**來源：** shipping/fee.js:12-31 · 12 條條件收斂成 1 個概念
 ```
 
 ## `lower` — high → low
@@ -88,19 +88,19 @@ Example:
 - **❌ is evidence, not a to-do**: a case with no landing — or one that lands only if you add a rule the
   concept doesn't contain — means the conversion, or the concept, is missing something. List it under the
   table with the reading it would need. Don't add the rule.
-- **One closing line**: 轉換結果 — 成立 (N/N cases have a landing) or 不成立 (what's missing). That is the
-  whole claim; no next step.
-- The user asked you to apply it to code → edit first and let 落在哪 point at the diff. Otherwise the table
+- **One closing line**: **Verdict** — holds (N/N cases have a landing) or does not hold (what's missing). That
+  is the whole claim; no next step.
+- The user asked you to apply it to code → edit first and let Lands at point at the diff. Otherwise the table
   only.
 
 ```
-**套用：** [concept] → [target] · 讀法：[one line, only if the concept reads two ways]
+**Apply:** [concept] → [target] · Reading: [one line, only if the concept reads two ways]
 
-| 真實 case | 概念展開的條件 | 落在哪 | 對不對得上 |
+| Real case | Condition the concept yields | Lands at | Match |
 |---|---|---|---|
 | ... | ... | `expr` @ file:line | ✅ / ⚠ / ❌ |
 
-**轉換結果：** 成立 — N/N cases have a landing  ·  or  不成立 — [what's missing]
+**Verdict:** holds — N/N cases have a landing  ·  or  does not hold — [what's missing]
 ```
 
 Example:
