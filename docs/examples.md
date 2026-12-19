@@ -1,5 +1,7 @@
 # Examples
 
+**English** · [繁體中文](examples.zh-TW.md)
+
 Response examples for each skill. See the [README](../README.md) for installation and the skill list.
 
 **`one-line`** — one sentence, then it stops:

@@ -83,7 +83,7 @@ Codex、opencode 和 Pi 都會讀 `~/.agents/skills/`。這樣裝的 skill 不�
 
 ## 範例
 
-以下是兩個代表性的輸出——所有 skill 的完整範例都在 [`docs/examples.md`](./docs/examples.md)。
+以下是兩個代表性的輸出——所有 skill 的完整範例都在 [`docs/examples.zh-TW.md`](./docs/examples.zh-TW.md)。
 
 **`inside-out`** — 排好序的 scope，從核心往外走：
 ```

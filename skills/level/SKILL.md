@@ -3,7 +3,7 @@ name: level
 description: |
   Convert an idea between abstraction levels — turn a concept, framework, or rule into the concrete conditions a program or judgment executes, or turn a pile of conditions and cases into one concept.
 
-  Trigger when the user gives a high-level rule or concept and wants low-level logic out ("套用這個概念", "把這個框架套進去", "轉成判斷條件", "落到 case", "lower"), or gives conditions/edge cases/judgment results and wants one concept out ("收斂成概念", "抽象化", "往上歸納", "higher"). A mode word as the first word of the request picks the direction.
+  Use when the user gives a high-level rule or concept and wants low-level logic out, or gives conditions, edge cases, or judgment results and wants one concept out. A first-word `higher` or `lower` picks the direction.
 
   Modes: `higher` (low → high) compresses concrete cases into one named concept — its invariant and its boundary. `lower` (high → low) expands a concept into concrete conditions and verifies them against real cases: every case needs a landing point, and one with none means the conversion or the concept is missing something.
 
@@ -65,13 +65,13 @@ has to land on them.
 
 Example:
 
-`/level higher` + 貼上 shipping/fee.js 的 12 條 if-else
+`/level higher` shipping/fee.js — 12 branches on VIP, order total, region, and weight
 
 ```
-**概念：** 運費 = 底價 + 超重費，只有大單和會員能免底價
-**不變量：** 底價必收，超重按重量加，只有大單或會員能把底價歸零
-**邊界：** 海外一律 200、不看重量 — 海外那條 if 是另一套規則，不是這個模型的特例
-**來源：** shipping/fee.js:12-31 · 12 條條件收斂成 1 個概念
+**Concept:** Shipping = base fee + overweight fee; only a large order or a member can waive the base
+**Invariant:** The base fee is always charged, overweight adds per kg, and only a large order or a member can zero the base
+**Boundary:** Overseas is a flat 200 regardless of weight — that branch is a separate rule, not a special case of this model
+**Source:** shipping/fee.js:12-31 · 12 conditions → 1 concept
 ```
 
 ## `lower` — high → low
@@ -105,19 +105,19 @@ Example:
 
 Example:
 
-`/level lower 所有折價券只折抵未稅商品金額，運費不算在內`
+`/level lower` Coupons only discount the pre-tax item amount; shipping is not included
 
 ```
-**套用：** 折價券只折抵未稅商品金額 → pricing/discount.js
+**Apply:** Coupons only discount the pre-tax item amount → pricing/discount.js
 
-| 真實 case | 概念展開的條件 | 落在哪 | 對不對得上 |
+| Real case | Condition the concept yields | Lands at | Match |
 |---|---|---|---|
-| 固定金額券 | `discount = min(coupon.amount, items.taxable)` | `discount.js:41` | ⚠ 現在從含運費的 total 扣 |
-| 百分比券 | `discount = items.taxable * coupon.rate` | `discount.js:52` | ⚠ 基底現在是 total |
-| 折抵上限 | `min(cap, items.taxable)` | `discount.js:58` | ✅ 上限本身不用動 |
-| 免運券 | — | `shipping.js:19` | ❌ 免運券折的是運費，概念沒說它算不算折價券 |
+| Fixed-amount coupon | `discount = min(coupon.amount, items.taxable)` | `discount.js:41` | ⚠ currently deducted from total incl. shipping |
+| Percentage coupon | `discount = items.taxable * coupon.rate` | `discount.js:52` | ⚠ base is total today |
+| Discount cap | `min(cap, items.taxable)` | `discount.js:58` | ✅ cap itself unchanged |
+| Free-shipping coupon | — | `shipping.js:19` | ❌ it discounts shipping; the concept doesn't say whether it counts as a coupon |
 
-**轉換結果：** 不成立 — 3/4 有落點，缺一條：免運券是否受這個概念管。
+**Verdict:** does not hold — 3/4 cases land, one missing: whether free-shipping coupons fall under this concept.
 ```
 
 ## Anti-examples
@@ -125,7 +125,7 @@ Example:
 Don't hand the cases back as "rules with a name". A `higher` output that still lists the 12 conditions has
 done nothing — the concept is the one thing that replaces them.
 
-Don't write a concept with an escape clause ("...除了 X 以外"). That's two things; either X becomes the
+Don't write a concept with an escape clause ("...except when X"). That's two things; either X becomes the
 boundary or there is no single concept.
 
 Don't add "and if X then Y" in `lower` for a case the concept didn't decide. That's a new rule written
