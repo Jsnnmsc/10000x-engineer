@@ -1,7 +1,7 @@
 {
   "note": "Daily git clones of this repo. `/plugin install` clones the repo, so this tracks installs \u2014 but it also counts CI, mirrors, and plain browsing clones. Trend, not headcount.",
   "repo": "Jsnnmsc/10000x-engineer",
-  "updated": "2026-12-31T15:57:47Z",
+  "updated": "2027-01-01T16:20:11Z",
   "days": {
     "2026-08-19": {
       "count": 22,
@@ -538,6 +538,10 @@
     "2026-12-30": {
       "count": 125,
       "uniques": 49
+    },
+    "2026-12-31": {
+      "count": 123,
+      "uniques": 52
     }
   }
 }
